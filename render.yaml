@@ -1,6 +1,13 @@
 services:
   - type: web
-    name: quiz-web
+    name: quiz-web-agent
     env: python
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1
+    envVars:
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: ADMIN_KEY
+        sync: false
+      - key: QUIZ_DB
+        sync: false
